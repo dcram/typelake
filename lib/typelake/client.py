@@ -52,7 +52,8 @@ class Client:
 
         def run(cursor: Any) -> tuple[list[str], list[list[Any]]]:
             rows = cursor.execute(sql).fetchall()
-            return [d[0] for d in cursor.description], rows
+            # Statements such as CREATE SCHEMA return no columns at all.
+            return [d[0] for d in cursor.description or ()], rows
 
         return self._call(run)
 
