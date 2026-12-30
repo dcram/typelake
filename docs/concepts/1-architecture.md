@@ -32,3 +32,6 @@ workers qui les ont exécutées.
 Pour écrire du SQL à la main :
 
     docker compose -f infra/local/compose.yaml exec coordinator trino
+
+Ou dans un éditeur : `typelake up --ui`, puis une connexion Trino vers l'hôte `coordinator`,
+port `8080`, avec n'importe quel nom d'utilisateur.
