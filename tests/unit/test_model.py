@@ -3,7 +3,6 @@ from decimal import Decimal
 from typing import Annotated, Optional
 
 import pytest
-
 from typelake import Precision, Source, Table
 from typelake.errors import ModelError
 from typelake.schema import columns_of

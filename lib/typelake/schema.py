@@ -28,7 +28,9 @@ class Precision:
 
     def __post_init__(self) -> None:
         if not (1 <= self.precision <= 38 and 0 <= self.scale <= self.precision):
-            raise ModelError(f"Invalid {self}: expected 1 <= precision <= 38, 0 <= scale <= precision")
+            raise ModelError(
+                f"Invalid {self}: expected 1 <= precision <= 38, 0 <= scale <= precision"
+            )
 
 
 @dataclass(frozen=True)
@@ -44,7 +46,9 @@ def columns_of(model: type[BaseModel]) -> tuple[Column, ...]:
     for name, field in model.model_fields.items():
         where = f"{model.__name__}.{name}"
         python_type, nullable, metadata = _unwrap(field.annotation, where)
-        precision = next((m for m in (*field.metadata, *metadata) if isinstance(m, Precision)), None)
+        precision = next(
+            (m for m in (*field.metadata, *metadata) if isinstance(m, Precision)), None
+        )
         if python_type is Decimal and precision is None:
             raise ModelError(
                 f"{where}: a Decimal needs a precision, e.g. Annotated[Decimal, Precision(18, 2)]"

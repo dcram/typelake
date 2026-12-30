@@ -2,7 +2,6 @@ from datetime import date, datetime
 from decimal import Decimal
 
 import pytest
-
 from typelake import Source, Table
 from typelake.errors import SqlError
 from typelake.sql import literal, render
@@ -49,7 +48,7 @@ def test_tables_columns_values_and_nesting():
     got = render(t"SELECT 1 AS one FROM ({recent}) CROSS JOIN {Customers}")
     assert got.sql == (
         'SELECT 1 AS one FROM (SELECT * FROM "tpch"."tiny"."orders" '
-        "WHERE \"orderdate\" >= DATE '1995-01-01') CROSS JOIN \"lake\".\"raw\".\"customers\""
+        'WHERE "orderdate" >= DATE \'1995-01-01\') CROSS JOIN "lake"."raw"."customers"'
     )
     assert got.dependencies == {Orders, Customers}
 
