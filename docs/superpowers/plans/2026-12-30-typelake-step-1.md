@@ -32,10 +32,10 @@
 
 **Produces:** Trino on `http://localhost:8080`; catalogs `lake` (Iceberg) and `tpch`; services `coordinator`, `worker`; variables `WORKERS`, `TRINO_MEMORY`; profile `ui`.
 
-- [ ] Write the config; the JVM heap follows the container memory limit.
-- [ ] `docker compose up -d --wait`; `system.runtime.nodes` lists 1 coordinator and 2 workers.
-- [ ] Create, fill, merge and read an Iceberg table; data survives `down` then `up`.
-- [ ] A TPC-H join has tasks on both workers (`system.runtime.tasks`). Commit.
+- [x] Write the config; the JVM heap follows the container memory limit.
+- [x] `docker compose up -d --wait`; `system.runtime.nodes` lists 1 coordinator and 2 workers.
+- [x] Create, fill, merge and read an Iceberg table; data survives `down` then `up`.
+- [x] A TPC-H join has tasks on both workers (`system.runtime.tasks`). Commit.
 
 ### Task 2: Models and SQL templates
 
@@ -43,8 +43,8 @@
 
 **Produces:** `Precision(precision, scale)`; `Column(name, python_type, nullable, precision)`; `columns_of(model) -> tuple[Column, ...]`; `trino_type(column) -> str`; `Source`, `Table` with `.qualified_name()`; `render(template) -> Rendered(sql, dependencies)`; `literal(value) -> str`.
 
-- [ ] Tests: every type in the spec's table; `Decimal` without precision and unknown types refused; default name in snake_case; `Orders.orderdate` renders `"orderdate"`; typo raises `AttributeError`; string quotes escaped; nested templates merge dependencies; interpolation inside quotes or comments refused; hard-coded table refused; CTE names accepted.
-- [ ] Implement, run, commit.
+- [x] Tests: every type in the spec's table; `Decimal` without precision and unknown types refused; default name in snake_case; `Orders.orderdate` renders `"orderdate"`; typo raises `AttributeError`; string quotes escaped; nested templates merge dependencies; interpolation inside quotes or comments refused; hard-coded table refused; CTE names accepted.
+- [x] Implement, run, commit.
 
 ### Task 3: Transforms and graph
 
@@ -52,8 +52,8 @@
 
 **Produces:** `Replace()`, `Merge(key)`, `@transform(target, strategy)`, `Transform.render(variables)`, `Project.load(path)`, `Project.ordered(variables, only=None)`.
 
-- [ ] Tests: variables coerced (`"1995-01-01"` to `date`) and invalid ones refused; unknown variable refused; parents first; `only` includes parents; cycle and duplicate target refused; self-read allowed; merge key must exist and be non-nullable.
-- [ ] Implement, run, commit.
+- [x] Tests: variables coerced (`"1995-01-01"` to `date`) and invalid ones refused; unknown variable refused; parents first; `only` includes parents; cycle and duplicate target refused; self-read allowed; merge key must exist and be non-nullable.
+- [x] Implement, run, commit.
 
 ### Task 4: Statements and diff
 
@@ -61,8 +61,8 @@
 
 **Produces:** `create_schema`, `create_table`, `add_column`, `write(transform, rendered) -> str`, `diff(table, existing) -> Diff(added, removed, changed)`.
 
-- [ ] Tests: exact SQL for each statement; null and duplicate-key guards present; diff for each case.
-- [ ] Implement, run, commit.
+- [x] Tests: exact SQL for each statement; null and duplicate-key guards present; diff for each case.
+- [x] Implement, run, commit.
 
 ### Task 5: Runner and CLI
 
@@ -70,13 +70,13 @@
 
 **Produces:** commands `init up down plan apply run show graph`; settings `TYPELAKE_TRINO_URL`, `TYPELAKE_TRINO_USER`.
 
-- [ ] Integration tests: `run` twice gives the same rows; nullable column added; removal refused with table untouched; null and duplicate keys write nothing; failed parent skips children while others continue; exit code non-zero.
-- [ ] Unit tests: `init` refuses a non-empty folder; Trino down gives a one-line error.
-- [ ] Implement, run, commit.
+- [x] Integration tests: `run` twice gives the same rows; nullable column added; removal refused with table untouched; null and duplicate keys write nothing; failed parent skips children while others continue; exit code non-zero.
+- [x] Unit tests: `init` refuses a non-empty folder; Trino down gives a one-line error.
+- [x] Implement, run, commit.
 
 ### Task 6: Getting Started, concepts, CI
 
 **Files:** `README.md`, `docs/concepts/*.md`, `.github/workflows/ci.yml`, `LICENSE`
 
-- [ ] Build the wheel, then run the README commands from it in an empty folder.
-- [ ] CI: lint, unit, integration, Getting Started. Commit.
+- [x] Build the wheel, then run the README commands from it in an empty folder.
+- [x] CI: lint, unit, integration, Getting Started. Commit.
