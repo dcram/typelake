@@ -105,8 +105,23 @@ services:
   ui:
     image: dbeaver/cloudbeaver:26.3.1
     profiles: ["ui"]
+    # Ready to use without signing in: it is only reachable from this machine.
+    # The administrator account is for changing settings (gear icon).
+    environment:
+      CB_SERVER_NAME: typelake
+      CB_ADMIN_NAME: typelake
+      CB_ADMIN_PASSWORD: ${UI_ADMIN_PASSWORD:-Typelake-local-1}
+      CLOUDBEAVER_APP_GRANT_CONNECTIONS_ACCESS_TO_ANONYMOUS_TEAM: "true"
     ports: ["127.0.0.1:${UI_PORT:-8978}:8978"]
-    volumes: ["ui:/opt/cloudbeaver/workspace"]
+    volumes:
+      - ui:/opt/cloudbeaver/workspace
+      - ./ui-connections.json:/opt/cloudbeaver/conf/initial-data-sources.conf:ro
+    healthcheck:
+      # The image has neither curl nor wget.
+      test: ["CMD", "bash", "-c", "</dev/tcp/127.0.0.1/8978"]
+      interval: 2s
+      timeout: 5s
+      retries: 45
 
 volumes:
   catalog-db:

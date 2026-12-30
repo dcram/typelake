@@ -33,5 +33,8 @@ Pour écrire du SQL à la main :
 
     docker compose -f infra/local/compose.yaml exec coordinator trino
 
-Ou dans un éditeur : `typelake up --ui`, puis une connexion Trino vers l'hôte `coordinator`,
-port `8080`, avec n'importe quel nom d'utilisateur.
+## Parcourir le catalogue et écrire du SQL
+
+`typelake up --ui` ajoute un éditeur SQL sur <http://localhost:8978>. La connexion Trino y est
+déjà prête, sans compte à créer. Déplie *Trino* : tu y vois les catalogues (`lake`, `tpch`,
+`system`), puis leurs schémas et leurs tables. C'est l'équivalent de la console Athena.

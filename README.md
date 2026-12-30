@@ -56,6 +56,7 @@ Everything you just ran is in `tables.py`. Change it, then:
 ```bash
 uv run typelake plan                       # the exact SQL, without running it
 uv run typelake run --var since=1998-01-01 # override a variable
+uv run typelake up --ui                    # browse and query on http://localhost:8978
 uv run typelake down                       # stop; your data is kept
 ```
 
